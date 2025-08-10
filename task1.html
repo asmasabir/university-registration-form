@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>University Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- Heading and Start Button -->
+<div class="container py-5 text-center">
+  <h1 class="mb-4">Registration Form</h1>
+  <p class="lead">Lahore Garrison University</p>
+  <button class="btn btn-primary btn-lg" id="startBtn">Start Registration</button>
+</div>
+
+<!-- Form Section (Hidden Initially) -->
+<div class="container" id="formSection" style="display:none;">
+  <div class="card shadow p-4 mb-5">
+
+    <!-- ================= LOGO SECTION ================= -->
+    <!-- Replace 'logo.png' with your own university logo image file -->
+    <div class="d-flex align-items-center mb-4">
+      <img src="logo.png" alt="University Logo" style="width: 80px; height: auto; margin-right: 15px;">
+      <div>
+        <h4 class="mb-0">Lahore Garrison University</h4>
+        <small>Session: Fall 2025</small>
+      </div>
+    </div>
+    <!-- ================================================= -->
+    <h3 class="mb-4 text-center">Student Registration Form</h3>
+    <form id="universityForm">
+
+      <!-- Student Type -->
+      <div class="mb-3">
+        <label class="form-label">Student Type <span class="text-danger">*</span></label>
+        <select class="form-select" id="studentType" required>
+          <option value="">Select Type</option>
+          <option value="undergraduate">Undergraduate</option>
+          <option value="postgraduate">Postgraduate</option>
+        </select>
+      </div>
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Full Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email Address <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" id="email" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+        <input type="tel" class="form-control" id="phone" required>
+      </div>
+
+      <!-- Undergraduate Fields -->
+      <div id="ugFields" style="display:none;">
+        <div class="mb-3">
+          <label class="form-label">Undergraduate Course <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="ugCourse">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">High School GPA <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="ugGPA">
+        </div>
+      </div>
+
+      <!-- Postgraduate Fields -->
+      <div id="pgFields" style="display:none;">
+        <div class="mb-3">
+          <label class="form-label">Postgraduate Course <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="pgCourse">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Research Topic <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="researchTopic">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Previous Degree GPA <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="pgGPA">
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label class="form-label">Address <span class="text-danger">*</span></label>
+        <textarea class="form-control" id="address" rows="2" required></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg">Submit Registration</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Form Error</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Please fill in all required fields before submitting your registration.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-success text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Registration Successful!</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Thank you for registering. Your form has been submitted successfully.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const formSection = document.getElementById('formSection');
+  const studentType = document.getElementById('studentType');
+  const ugFields = document.getElementById('ugFields');
+  const pgFields = document.getElementById('pgFields');
+  const form = document.getElementById('universityForm');
+
+  // Show form when Start button clicked
+  startBtn.addEventListener('click', () => {
+    formSection.style.display = 'block';
+    startBtn.style.display = 'none';
+    window.scrollTo({ top: formSection.offsetTop, behavior: 'smooth' });
+  });
+
+  // Show dependent fields
+  studentType.addEventListener('change', () => {
+    if (studentType.value === 'undergraduate') {
+      ugFields.style.display = 'block';
+      pgFields.style.display = 'none';
+      document.querySelectorAll('#ugFields input').forEach(i => i.setAttribute('required', 'true'));
+      document.querySelectorAll('#pgFields input').forEach(i => i.removeAttribute('required'));
+    } else if (studentType.value === 'postgraduate') {
+      pgFields.style.display = 'block';
+      ugFields.style.display = 'none';
+      document.querySelectorAll('#pgFields input').forEach(i => i.setAttribute('required', 'true'));
+      document.querySelectorAll('#ugFields input').forEach(i => i.removeAttribute('required'));
+    } else {
+      ugFields.style.display = 'none';
+      pgFields.style.display = 'none';
+    }
+  });
+
+  // Form validation
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+    const requiredFields = form.querySelectorAll('[required]');
+    requiredFields.forEach(field => {
+      if (!field.value.trim()) {
+        valid = false;
+      }
+    });
+
+    if (!valid) {
+      new bootstrap.Modal(document.getElementById('errorModal')).show();
+    } else {
+      new bootstrap.Modal(document.getElementById('successModal')).show();
+      form.reset();
+      ugFields.style.display = 'none';
+      pgFields.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
